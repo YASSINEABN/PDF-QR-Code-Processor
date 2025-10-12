@@ -23,7 +23,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install production dependencies only
-RUN npm install --production
+RUN npm install --production --legacy-peer-deps
 
 # Copy built application from builder
 COPY --from=builder /app/.next ./.next
@@ -35,3 +35,4 @@ EXPOSE 3000
 
 # Start application
 CMD ["npm", "start"]
+

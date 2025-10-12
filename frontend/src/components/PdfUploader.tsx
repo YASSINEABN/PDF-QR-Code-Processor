@@ -38,9 +38,6 @@ const getSocket = (url: string): Socket => {
       reconnectionDelayMax: 5000,
       timeout: 300000, // 5 minutes - initial connection timeout
       transports: ['websocket', 'polling'],
-      // Ping/pong configuration matching backend (effectively infinite)
-      pingTimeout: 3600000, // 1 hour - must match backend
-      pingInterval: 120000, // 2 minutes - must match backend
       forceNew: false,
       upgrade: true,
     });
